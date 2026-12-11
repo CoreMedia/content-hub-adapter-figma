@@ -369,10 +369,11 @@ class FigmaContentHubAdapter implements ContentHubAdapter {
   }
 
   /**
-   * Returns the importable nodes of the page: component definitions, component sets and every visible instance.
-   * Nodes are searched depth-first, but not within components or instances, since nested instances
-   * are part of the component they are used in. Each instance is listed on its own, also if the page contains
-   * several instances of the same component or its definition.
+   * Returns the importable nodes of the page: every visible instance with its own
+   * {@link FigmaTransformDescriptions#CM_TYPE_PROPERTY} component property. Instances without it, component
+   * definitions and component sets are not listed. Nodes are searched depth-first, but not within instances, components or component sets, since nested
+   * instances are part of the instance or definition they are used in. Each instance is listed on its own, also if
+   * the page contains several instances of the same component.
    */
   static List<JsonNode> usedComponents(JsonNode page) {
     List<JsonNode> result = new ArrayList<>();
@@ -386,7 +387,15 @@ class FigmaContentHubAdapter implements ContentHubAdapter {
         continue;
       }
       switch (child.path("type").asText()) {
-        case "INSTANCE", "COMPONENT", "COMPONENT_SET" -> result.add(child);
+        case "INSTANCE" -> {
+          // only instances that declare what they become in CoreMedia; nested instances are part of the instance
+          if (FigmaComponentProperties.findOwn(child, FigmaTransformDescriptions.CM_TYPE_PROPERTY).isPresent()) {
+            result.add(child);
+          }
+        }
+        case "COMPONENT", "COMPONENT_SET" -> {
+          // definitions are not imported, and instances within them are part of the definition
+        }
         default -> collectComponents(child, result);
       }
     }

@@ -26,9 +26,7 @@ class FigmaComponentItem implements FigmaItem {
   private static final Logger LOG = LoggerFactory.getLogger(FigmaComponentItem.class);
 
 
-  static final ContentHubType TYPE_COMPONENT = new ContentHubType("figmaComponent");
   static final ContentHubType TYPE_INSTANCE = new ContentHubType("figmaInstance");
-  static final String INSTANCE = "INSTANCE";
 
   /**
    * Thumbnails are rendered with a scale so that they are at least this wide (unless the component is smaller).
@@ -109,7 +107,8 @@ class FigmaComponentItem implements FigmaItem {
 
   @Override
   public ContentHubType getContentHubType() {
-    return INSTANCE.equals(figmaType()) ? TYPE_INSTANCE : TYPE_COMPONENT;
+    // only instances are listed, see FigmaContentHubAdapter#usedComponents
+    return TYPE_INSTANCE;
   }
 
   /**

@@ -82,7 +82,7 @@ export interface GraphLink {
  *   title:    "1:4->characters"                          value of a layer
  *   pictures: {type: "CMPicture", viewtype: "portrait", properties: {...}}   a new linked content
  *   related:  [{type: ...}, {layer: "1:9"}]              several linked contents
- *   target:   {layer: "1:9"}                             the layer's cm-type names the description
+ *   target:   {layer: "1:9"}                             the layer's cmType names the description
  *   detailText: {markup: [{value: "1:4->characters"}, {value: "1:3->fills[0]->imageRef"}, {type: ...}, {layer: ...}]}
  *                                                        richtext with texts, images and contents in their order
  * </pre>

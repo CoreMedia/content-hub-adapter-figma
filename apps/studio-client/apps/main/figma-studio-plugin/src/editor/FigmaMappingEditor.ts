@@ -24,7 +24,7 @@ interface FigmaMappingEditorConfig extends Config<Panel> {}
 /**
  * Work area tab to edit the transform description of a Figma component graphically. The component JSON is loaded
  * from the Content Hub item selected in the library (or pasted), the description is loaded from and saved to the
- * CMSettings <code>/Settings/Options/Settings/Figma/&lt;cm-type&gt;</code>, which are offered in a drop-down; a new name
+ * CMSettings <code>/Settings/Options/Settings/Figma/&lt;cmType&gt;</code>, which are offered in a drop-down; a new name
  * can be typed to create a mapping. The viewtypes offered for the contents are the
  * global ones and the ones of the preferred site.
  */
@@ -56,6 +56,11 @@ class FigmaMappingEditor extends Panel {
           tbar: Config(Toolbar, {
             ui: ToolbarSkin.WORKAREA.getSkin(),
             items: [
+              Config(Button, {
+                text: FigmaStudioPlugin_properties.FigmaMapping_save_text,
+                handler: (): void => this$.#save(),
+              }),
+              Config(Separator),
               Config(Button, {
                 text: FigmaStudioPlugin_properties.FigmaMapping_loadSelection_text,
                 tooltip: FigmaStudioPlugin_properties.FigmaMapping_loadSelection_tooltip,
@@ -110,10 +115,6 @@ class FigmaMappingEditor extends Panel {
               Config(TextItem, {
                 itemId: FigmaMappingEditor.#STATUS,
                 text: FigmaStudioPlugin_properties.FigmaMapping_help,
-              }),
-              Config(Button, {
-                text: FigmaStudioPlugin_properties.FigmaMapping_save_text,
-                handler: (): void => this$.#save(),
               }),
             ],
           }),
@@ -172,7 +173,7 @@ class FigmaMappingEditor extends Panel {
   }
 
   /**
-   * Loads the JSON of a Figma component and, if the component has a cm-type, the existing mapping of that name.
+   * Loads the JSON of a Figma component and, if the component has a cmType, the existing mapping of that name.
    */
   loadComponent(contentHubObjectId: string): void {
     if (!contentHubObjectId) {
@@ -192,7 +193,7 @@ class FigmaMappingEditor extends Panel {
           this.#status(
             "Loaded " +
               component.name +
-              ". The component has no cm-type property yet: enter the name to save the mapping as.",
+              ". The component has no cmType property yet: enter the name to save the mapping as.",
           );
           this.#getNodeEditor().redraw();
         }
@@ -232,7 +233,7 @@ class FigmaMappingEditor extends Panel {
 
   #loadMapping(name: string, reportMissing: boolean): void {
     if (!name) {
-      this.#status("Enter the cm-type, i.e. the name of the mapping.");
+      this.#status("Enter the cmType, i.e. the name of the mapping.");
       return;
     }
     Promise.all([FigmaApi.loadDescription(name), this.#contentTypes()])
@@ -254,7 +255,7 @@ class FigmaMappingEditor extends Panel {
   #save(): void {
     const name = this.#getName();
     if (!name) {
-      this.#status("Enter the cm-type, i.e. the name of the mapping.");
+      this.#status("Enter the cmType, i.e. the name of the mapping.");
       return;
     }
     let settings: any;

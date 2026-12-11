@@ -22,7 +22,7 @@ import java.util.Map;
  *   Struct      {type: "CMPicture", properties: {...}}   a new linked content, optionally with a viewtype
  *   StructList  [{type, properties}, ...]                several new linked contents
  *   Struct      {layer: "1:9"}                           a new linked content, transformed with the description
- *                                                        named by the <code>cm-type</code> of the layer
+ *                                                        named by the <code>cmType</code> of the layer
  *   Struct      {markup: [item, ...]}                    richtext of a markup property, the items are written
  *                                                        in their order, see {@link Richtext}
  * </pre>
@@ -69,7 +69,7 @@ record FigmaTransformDescription(String name, String initialType, @Nullable Stri
   }
 
   /**
-   * A new content, transformed with the description named by the <code>cm-type</code> of the layer.
+   * A new content, transformed with the description named by the <code>cmType</code> of the layer.
    */
   record Component(String layerId) implements Mapping {
   }

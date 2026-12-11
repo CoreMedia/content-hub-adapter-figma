@@ -316,7 +316,7 @@ class FigmaContentHubTransformer implements ContentHubTransformer {
   }
 
   /**
-   * A component pointing to another component: the <code>cm-type</code> of the layer names the description.
+   * A component pointing to another component: the <code>cmType</code> of the layer names the description.
    */
   @Nullable
   private Nested nestedComponent(Nested content, String property, String name, Component component) {

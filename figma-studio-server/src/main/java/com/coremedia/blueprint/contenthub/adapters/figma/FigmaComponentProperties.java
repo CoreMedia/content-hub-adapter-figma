@@ -45,6 +45,13 @@ final class FigmaComponentProperties {
     return Optional.empty();
   }
 
+  /**
+   * Returns the value of the given property of the node itself, without searching its descendants.
+   */
+  static Optional<String> findOwn(JsonNode node, String name) {
+    return Optional.ofNullable(ownValue(node, name));
+  }
+
   @Nullable
   private static String ownValue(JsonNode node, String name) {
     String value = propertyValue(node.path("componentProperties"), name, "value");

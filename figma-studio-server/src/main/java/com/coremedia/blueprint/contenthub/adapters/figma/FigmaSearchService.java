@@ -22,7 +22,7 @@ import java.util.Locale;
 
 /**
  * Figma has no search API, so this search walks the configured hierarchy (below the given folder)
- * and matches the names of the components and instances on pages. Responses are cached by the
+ * and matches the names of the instances on pages. Responses are cached by the
  * {@link FigmaClient}, but the number of scanned pages is limited to protect the Figma rate limit.
  */
 @DefaultAnnotation(NonNull.class)
@@ -40,7 +40,7 @@ class FigmaSearchService implements ContentHubSearchService {
 
   @Override
   public Collection<ContentHubType> supportedTypes() {
-    return List.of(FigmaComponentItem.TYPE_COMPONENT, FigmaComponentItem.TYPE_INSTANCE);
+    return List.of(FigmaComponentItem.TYPE_INSTANCE);
   }
 
   @Override
@@ -97,6 +97,6 @@ class FigmaSearchService implements ContentHubSearchService {
   }
 
   private static boolean supportedType(ContentHubType type) {
-    return FigmaComponentItem.TYPE_COMPONENT.equals(type) || FigmaComponentItem.TYPE_INSTANCE.equals(type);
+    return FigmaComponentItem.TYPE_INSTANCE.equals(type);
   }
 }

@@ -42,6 +42,8 @@ final class FigmaCacheKeys {
 
     @Override
     public JsonNode evaluate(Cache cache) {
+      // register the reload dependency first: once dependencies are disabled, dependencyOn is ignored
+      Cache.dependencyOn(client.dependency());
       Cache.disableDependencies();
       Cache.cacheFor(client.cacheTtl().toMillis(), TimeUnit.MILLISECONDS);
       try {
@@ -49,7 +51,6 @@ final class FigmaCacheKeys {
       } finally {
         Cache.enableDependencies();
       }
-
     }
 
     @Override
@@ -90,6 +91,8 @@ final class FigmaCacheKeys {
 
     @Override
     public Map<String, String> evaluate(Cache cache) {
+      // register the reload dependency first: once dependencies are disabled, dependencyOn is ignored
+      Cache.dependencyOn(client.dependency());
       Cache.disableDependencies();
       Cache.cacheFor(client.cacheTtl().toMillis(), TimeUnit.MILLISECONDS);
       try {

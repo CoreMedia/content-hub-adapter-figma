@@ -217,7 +217,7 @@ class FigmaNodeEditor extends Component {
         port.kind === MappingGraph.COMPONENT
           ? "Nested component " +
             port.layerId +
-            ", transformed with the description named by its cm-type." +
+            ", transformed with the description named by its cmType." +
             " Expand it to link its layers and properties directly."
           : (port.hint ? port.hint + "\n" : "") + port.layerId + "->" + port.path;
       row.appendChild(label);

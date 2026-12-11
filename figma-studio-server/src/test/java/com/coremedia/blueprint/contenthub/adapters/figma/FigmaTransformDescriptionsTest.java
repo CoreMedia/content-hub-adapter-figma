@@ -72,7 +72,7 @@ class FigmaTransformDescriptionsTest {
 
   private static FigmaItem item(String cmType) {
     FigmaItem item = mock(FigmaItem.class);
-    when(item.getComponentProperty("cm-type")).thenReturn(Optional.ofNullable(cmType));
+    when(item.getComponentProperty("cmType")).thenReturn(Optional.ofNullable(cmType));
     return item;
   }
 }

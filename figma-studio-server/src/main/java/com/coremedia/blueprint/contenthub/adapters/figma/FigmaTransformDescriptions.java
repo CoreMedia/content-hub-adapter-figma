@@ -26,7 +26,7 @@ class FigmaTransformDescriptions {
   private static final Logger LOG = LoggerFactory.getLogger(FigmaTransformDescriptions.class);
 
   static final String FOLDER = "/Settings/Options/Settings/Figma";
-  static final String CM_TYPE_PROPERTY = "cm-type";
+  static final String CM_TYPE_PROPERTY = "cmType";
   private static final String SETTINGS_TYPE = "CMSettings";
   private static final String SETTINGS_PROPERTY = "settings";
 

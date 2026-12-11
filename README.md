@@ -41,11 +41,12 @@ Figma (root)
     └── Folder (nested)          figmaFolder    (Figma v2 folders API, or configured folderIds)
         ├── File                 figmaFile      (or configured fileKeys)
         └── Page                 figmaPage      (listed right after its file)
-            └── Component        figmaComponent / figmaInstance
+            └── Instance         figmaInstance
 ```
 
-The children of a page are the components used on that page, i.e. its component, component set and instance
-nodes. Thumbnails and preview renditions are rendered by the Figma images API.
+The children of a page are the instances used on that page that have a `cmType` component property of their own
+(the property that selects the transform description, see below). Instances without it, component definitions and
+component sets are not listed, nor are instances nested inside them. Thumbnails and preview renditions are rendered by the Figma images API.
 
 External ids are the plain Figma ids (see `FigmaId`):
 
@@ -56,15 +57,15 @@ External ids are the plain Figma ids (see `FigmaId`):
 - `<fileKey>:<pageId>~<nodeId>` for a component on a page
 
 Figma has no search API, so `FigmaSearchService` walks the hierarchy below the selected folder and matches
-component and instance names. It scans at most 30 pages per search and returns at most 100 hits by default, to stay
+instance names. It scans at most 30 pages per search and returns at most 100 hits by default, to stay
 within the Figma rate limit.
 
 ### Importing
 
 `FigmaContentHubTransformer` decides what a component becomes:
 
-1. **With a transform description.** If the component has a component property `cm-type`, the description of that
-   name is used. Descriptions are `CMSettings` contents in `/Settings/Options/Settings/Figma/<cm-type>`.
+1. **With a transform description.** If the component has a component property `cmType`, the description of that
+   name is used. Descriptions are `CMSettings` contents in `/Settings/Options/Settings/Figma/<cmType>`.
 2. **Without a description.** A `CMChannel` is created with the component name as title, a link back to Figma in the
    detail text, and the Figma rendition as `data`.
 
@@ -79,7 +80,7 @@ properties    Struct      property name -> mapping:
   Struct      {type: "CMPicture", properties: {…}} a new linked content, optionally with a viewtype
   StructList  [{type, properties}, …]              several new linked contents
   Struct      {layer: "1:9"}                       a new linked content, transformed with the
-                                                   description named by that layer's cm-type
+                                                   description named by that layer's cmType
 ```
 
 Notes:

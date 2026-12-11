@@ -32,7 +32,7 @@ const FigmaStudioPlugin_properties: FigmaStudioPlugin_properties = {
   FigmaMapping_loadSelection_tooltip: "Load the JSON of the component selected in the library",
   FigmaMapping_pasteJson_text: "Paste JSON",
   FigmaMapping_pasteJson_prompt: "Paste the JSON of a Figma node (the document of GET /v1/files/:key/nodes):",
-  FigmaMapping_name_emptyText: "cm-type (description name)",
+  FigmaMapping_name_emptyText: "cmType (description name)",
   FigmaMapping_loadMapping_text: "Load mapping",
   FigmaMapping_addNode_text: "Add content node",
   FigmaMapping_addMarkup_text: "Add richtext",

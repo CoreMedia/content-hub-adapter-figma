@@ -42,14 +42,14 @@ class FigmaContentHubTransformerTest {
    */
   private static final String COMPONENT = """
           {"id": "1:8", "name": "Component 1", "type": "COMPONENT",
-           "componentPropertyDefinitions": {"cm-type#2:0": {"type": "TEXT", "defaultValue": "hero"}},
+           "componentPropertyDefinitions": {"cmType#2:0": {"type": "TEXT", "defaultValue": "hero"}},
            "children": [
              {"id": "1:3", "name": "Rectangle 2", "type": "RECTANGLE",
               "fills": [{"type": "IMAGE", "imageRef": "67126d820224aa17e85f8245224426d9c1f5d657"}]},
              {"id": "1:4", "name": "Lorem ipsum", "type": "TEXT", "characters": "Lorem ipsum"},
              {"id": "1:7", "name": "Click me", "type": "TEXT", "characters": "Click me"},
              {"id": "1:9", "name": "Button", "type": "INSTANCE", "componentId": "5:0",
-              "componentProperties": {"cm-type": {"type": "VARIANT", "value": "button"}},
+              "componentProperties": {"cmType": {"type": "VARIANT", "value": "button"}},
               "children": [{"id": "I1:9;5:1", "type": "TEXT", "characters": "Go"}]}]}
           """;
 

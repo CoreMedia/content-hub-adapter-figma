@@ -29,7 +29,7 @@ class FigmaToolbarPlugin extends AbstractPlugin {
   static readonly CONNECTION_ID: string = "figma";
   static readonly #TYPE_PREFIX: string = "figma";
   /** the Content Hub types of importable Figma nodes: components (and component sets) and instances */
-  static readonly #ITEM_TYPES: Array<string> = ["figmaComponent", "figmaInstance"];
+  static readonly #ITEM_TYPES: Array<string> = ["figmaInstance"];
   static readonly BUTTON_ITEM_ID: string = "figmaMappingButton";
 
   #selectionExpression: ValueExpression = null;
